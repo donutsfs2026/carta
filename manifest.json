@@ -1,0 +1,1 @@
+{"name": "Donuts FS", "short_name": "Donuts FS", "start_url": "index.html", "display": "standalone", "background_color": "#f7e8ce", "theme_color": "#fa9001", "icons": [{"src": "img/app.png", "sizes": "512x512", "type": "image/png"}]}

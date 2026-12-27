@@ -1,0 +1,14 @@
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank'});
+function carta(f){const g=$('#grid');if($('#tabs'))tabs(f);g.innerHTML=P.filter(p=>f==='Todas'||p.c===f).slice(0,+g.dataset.max||99).map(p=>ficha(p,`<a class="btn" href="pedido.html#${p.i}">Pedir esta</a>`)).join('')}
+if($('#grid')&&!$('#ruta')){carta('Todas');document.addEventListener('click',e=>{if(e.target.dataset.c){carta(e.target.dataset.c);ver('#grid .p')}})}
+const R=[['Samuel Lameda','Súper frescas y suaves. El lugar está genial para quitarse el antojo'],['Ana Ysabel','Las donas estaban frescas, esponjosas y en su punto.'],['Merlibelen Arambulo Zapata','Muy buenas, 0 empalagosas y su masa es muy rica'],['Miguel Luna Ordinola','La atencion es excelente! Y ni que hablar de las donas: riquisimas, grandes y a un precio buenisimo.'],['Brixsi Carolina','Me encanta la variedad de sabores con los que cuentan, están riquísimas!'],['Anahi Manyari','Amamos, son las mejores donas💗'],['Hatsumi Zevallos','Simplemente deliciosas, me gustan mucho. Las recomiendo'],['Diego Gael Alcántara Fiestas','La estética muy cálida y acogedora, y las donas y demás son exquisitas'],['Luisinho Fernandez','La atención es muy buena, y las donas espectaculares']];
+const o=$('#opi');if(o)o.innerHTML=R.slice(0,+o.dataset.max||99).map(([n,t])=>`<blockquote>“${t}”<cite>${n}</cite></blockquote>`).join('');
+if($('#estado')){const h=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Lima'})),m=h.getHours()*60+h.getMinutes();$('#estado').textContent=h.getDay()&&m>=1080&&m<1380?(m<1110?'Chosica ya abrió. Chaclacayo abre 6:30 p. m.':'Estamos abiertos hasta las 11 p. m.'):'Atendemos de lunes a sábado, desde las 6 p. m.'}
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window);
+const io=quieto?null:new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.remove('rv','in'),900)}}),{threshold:.1});
+function ver(q){if(io)document.querySelectorAll(q).forEach(el=>{el.classList.add('rv');io.observe(el)})}
+if(!$('#ruta'))ver('section h2,section .g>*,.pasos>div,.p,blockquote,details');
+addEventListener('scroll',()=>{const y=scrollY;$('#bar').style.transform=`scaleX(${y/(document.documentElement.scrollHeight-innerHeight||1)})`;const b=$('#ban');if(b&&!quieto&&y<900)b.style.transform=`translateY(${y*.15}px)`},{passive:true});
+
+const pf=$('footer p');if(pf){const b=document.createElement('button');b.className='btn l';b.style.cssText='color:inherit;box-shadow:inset 0 0 0 2px currentColor;margin:10px 0;display:block';b.textContent='Compartir esta web';
+b.onclick=()=>{const u=new URL('index.html',location.href).href,t='Mira las donas de Donuts FS 🍩';navigator.share?navigator.share({title:'Donuts FS',text:t,url:u}).catch(()=>{}):window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')};pf.after(b)}
